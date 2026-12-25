@@ -4,7 +4,8 @@ from sqlalchemy import create_engine, inspect, text, Integer, String, Text, JSON
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 load_dotenv()
-url = os.getenv("DATABASE_URL", "sqlite:///./krikbuzz.db")
+default_db = "sqlite:////tmp/krikbuzz.db" if os.getenv("VERCEL") == "1" else "sqlite:///./krikbuzz.db"
+url = os.getenv("DATABASE_URL") or default_db
 if url.startswith("postgres://"):
     url = url.replace("postgres://", "postgresql+psycopg://", 1)
 elif url.startswith("postgresql://"):
